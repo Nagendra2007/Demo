@@ -2,7 +2,7 @@ name: Build debug APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Check Android SDK and install required packages if missing
+      - name: Check Android SDK
         shell: bash
         run: |
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
@@ -30,6 +30,6 @@ jobs:
       - run: gradle :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: chrome-accessibility-demo-apk
+          name: webview-demo-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
